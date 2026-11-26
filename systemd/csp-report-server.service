@@ -1,0 +1,34 @@
+[Unit]
+Description=CSP Report Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# If intended to be left running,
+# do not use root.
+User=root
+Group=root
+WorkingDirectory=/opt/csp-report-server
+ExecStart=/opt/csp-report-server/csp-report-server
+EnvironmentFile=/opt/csp-report-server/.env
+# Change to on-failure - I don't keep 
+# this service running so the default
+# behavior is to not restart on crash.
+#Restart=on-failure
+#RestartSec=5
+
+# Hardening (optional but recommended)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# App needs to write a log file:
+ReadWritePaths=/opt/csp-report-server
+
+# Logging goes to journald by default
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
